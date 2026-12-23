@@ -45,7 +45,9 @@ public class GroqMenuService {
         Map<String, Object> payload = Map.of(
                 "model", MODEL,
                 "temperature", 0.8,
-                "max_completion_tokens", 900,
+                "max_completion_tokens", 1200,
+                "reasoning_effort", "low",
+                "include_reasoning", false,
                 "messages", List.of(
                         Map.of("role", "system", "content", "당신은 센스 있고 실용적인 한국 점심 메뉴 큐레이터입니다."),
                         Map.of("role", "user", "content", prompt)
