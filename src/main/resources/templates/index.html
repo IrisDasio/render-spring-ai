@@ -1,48 +1,65 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello Render!</title>
-    <style>
-        :root {
-            color-scheme: dark;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #101827;
-            color: #f8fafc;
-        }
-        * { box-sizing: border-box; }
-        body {
-            min-height: 100vh;
-            margin: 0;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            background: radial-gradient(ellipse at top, #263b5b 0%, #101827 58%);
-        }
-        main { text-align: center; }
-        h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.06em; }
-        p { margin-top: 16px; color: #a9bad0; font-size: 1.05rem; }
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 20px;
-            padding: 8px 14px;
-            border: 1px solid #315b4c;
-            border-radius: 999px;
-            color: #86efac;
-            background: #153329;
-            font-size: .875rem;
-        }
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ef">
+<title>오늘 뭐 먹지? — Lunch Pick</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+:root{font-family:'DM Sans','Noto Sans KR',sans-serif;color:#24251f;background:#f6f4ef}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#f2dfc4 0,transparent 36%),#f6f4ef}
+.shell{width:min(1080px,calc(100% - 40px));margin:auto;padding:34px 0 72px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px}.brand{font-size:1.25rem;font-weight:900;letter-spacing:-.06em}.brand span{color:#ed7046}
+.model{font-size:.72rem;color:#73746c;border:1px solid #dedbd2;border-radius:99px;padding:8px 12px;background:#ffffff80}
+.hero{max-width:700px;margin-bottom:38px}.eyebrow{font-size:.75rem;letter-spacing:.16em;font-weight:800;color:#e56d42}
+h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.04;letter-spacing:-.075em;margin:16px 0 18px;font-weight:900}h1 em{font-style:normal;color:#ed7046}
+.sub{color:#77776f;line-height:1.8;margin:0}.layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid #e9e5dc;border-radius:24px;padding:28px;box-shadow:0 12px 40px #473b2410}
+.panel-title{font-size:1.1rem;font-weight:800;margin:0 0 7px}.panel-desc{font-size:.84rem;color:#8a8981;margin:0 0 24px}
+label{display:block;font-size:.8rem;font-weight:700;margin:18px 0 8px;color:#4b4b44}
+input,select,textarea{width:100%;font:inherit;font-size:.9rem;color:#282923;background:#faf9f6;border:1px solid #e7e4dc;border-radius:12px;padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ee8b65;box-shadow:0 0 0 3px #ee8b651c}textarea{resize:vertical;min-height:76px}
+button{width:100%;margin-top:24px;border:0;border-radius:13px;padding:16px;background:#ed7046;color:white;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #ed704638}
+button:hover{background:#df6038}button:disabled{opacity:.6;cursor:wait}.hint{font-size:.73rem;color:#99988f;margin-top:10px}
+.result{min-height:520px;background:#262b27;color:#f8f5ed;border-radius:24px;padding:30px;position:relative;overflow:hidden}.result:before{content:'🍚';position:absolute;right:22px;top:16px;font-size:5.5rem;opacity:.12}
+.kicker{font-size:.72rem;letter-spacing:.15em;color:#d6a187;font-weight:800}.result h2{font-size:1.5rem;margin:13px 0 24px;letter-spacing:-.04em}
+.placeholder{display:grid;place-items:center;text-align:center;min-height:340px;color:#b8bdb5}.emoji{font-size:3.3rem;margin-bottom:18px}.placeholder p{font-size:.9rem;line-height:1.8}
+#answer{white-space:pre-wrap;line-height:1.95;font-size:.94rem;color:#f0eee7;overflow-wrap:anywhere}
+.error{margin-top:14px;color:#ffd0bd;background:#663b30;padding:12px 14px;border-radius:10px;font-size:.82rem;line-height:1.6}
+.loading{display:flex;align-items:center;gap:12px;color:#d8d8ce;padding:28px 0}.spinner{width:18px;height:18px;border:2px solid #ffffff40;border-top-color:#f19a76;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+footer{margin-top:28px;color:#a09e94;font-size:.75rem;text-align:center}
+@media(max-width:760px){.shell{width:calc(100% - 28px);padding-top:22px}header{margin-bottom:52px}.layout{grid-template-columns:1fr}.panel,.result{padding:23px}.result{min-height:380px}.placeholder{min-height:230px}h1{font-size:clamp(2.8rem,13vw,4.5rem)}}
+</style>
 </head>
-<body>
-<main>
-    <h1>hello render!</h1>
-    <p>Spring Boot 4 · Spring MVC · Thymeleaf</p>
-    <span class="status"><span class="dot"></span> Application is running</span>
-</main>
-</body>
-</html>
+<body><div class="shell">
+<header><div class="brand">LUNCH<span>·</span>PICK</div><div class="model">POWERED BY GPT-OSS 120B</div></header>
+<section class="hero"><div class="eyebrow">YOUR DAILY LUNCH CURATOR</div><h1>오늘 점심,<br><em>고민은 여기까지.</em></h1><p class="sub">메뉴 고르기 어려운 날, 취향만 알려주세요.<br>오늘의 점심 고민을 AI가 맛있게 해결해 드릴게요.</p></section>
+<main class="layout">
+<form class="panel" id="recommend-form">
+<h2 class="panel-title">오늘의 취향 입력하기</h2><p class="panel-desc">조건이 구체적일수록 추천이 더 마음에 들 거예요.</p>
+<label for="preference">어떤 기분인가요?</label><input id="preference" name="preference" maxlength="120" placeholder="예: 든든한 게 먹고 싶어요, 매콤한 음식">
+<label for="category">먹고 싶은 종류</label><select id="category" name="category"><option value="">아무거나 좋아요</option><option>한식</option><option>일식</option><option>중식</option><option>양식</option><option>분식</option><option>아시안 푸드</option><option>샐러드·건강식</option><option>국물 요리</option></select>
+<label for="exclude">피하고 싶은 음식</label><input id="exclude" name="exclude" maxlength="160" placeholder="예: 고수, 해산물, 땅콩">
+<label for="budget">1인 예산</label><select id="budget" name="budget"><option value="">상관없어요</option><option>1만원 이하</option><option>1만원 ~ 1만 5천원</option><option>1만 5천원 ~ 2만원</option><option>2만원 이상</option></select>
+<label for="extra">그 외 요청 <span style="color:#aaa;font-weight:400">(선택)</span></label><textarea id="extra" name="extra" maxlength="240" placeholder="예: 빨리 먹을 수 있는 메뉴, 동료와 함께 먹기 좋은 메뉴"></textarea>
+<button id="submit-button" type="submit">오늘의 점심 추천받기 →</button><p class="hint">입력한 취향은 메뉴 추천 요청에만 사용됩니다.</p>
+</form>
+<section class="result" aria-live="polite" aria-busy="false"><div class="kicker">TODAY'S PICK</div><h2>당신을 위한 점심 메뉴</h2>
+<div id="placeholder" class="placeholder"><div><div class="emoji">🥢</div><p>아직 메뉴를 고르지 않았어요.<br>왼쪽에서 취향을 입력하고<br>오늘의 추천을 받아보세요!</p></div></div>
+<div id="loading" class="loading" hidden><span class="spinner"></span><span>취향을 분석하고 메뉴를 고르는 중...</span></div><div id="answer" hidden></div><div id="error" class="error" hidden></div>
+</section></main><footer>Good food, good mood. · Lunch Pick</footer></div>
+<script>
+const form=document.querySelector('#recommend-form'),button=document.querySelector('#submit-button'),result=document.querySelector('.result');
+const placeholder=document.querySelector('#placeholder'),loading=document.querySelector('#loading'),answer=document.querySelector('#answer'),errorBox=document.querySelector('#error');
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const data=Object.fromEntries(new FormData(form).entries());
+ placeholder.hidden=true;answer.hidden=true;errorBox.hidden=true;loading.hidden=false;result.setAttribute('aria-busy','true');button.disabled=true;button.textContent='메뉴를 고르는 중...';
+ try{
+  const response=await fetch('/api/menu/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(body.detail||body.message||'추천 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+  if(!body.recommendation)throw new Error('추천 결과가 비어 있습니다. 다시 시도해 주세요.');
+  answer.textContent=body.recommendation;answer.hidden=false;
+ }catch(error){errorBox.textContent=error.message||'일시적인 오류가 발생했습니다.';errorBox.hidden=false;placeholder.hidden=false;placeholder.querySelector('p').textContent='추천을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';}
+ finally{loading.hidden=true;result.setAttribute('aria-busy','false');button.disabled=false;button.textContent='오늘의 점심 추천받기 →';}
+});
+</script></body></html>
